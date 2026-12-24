@@ -1,0 +1,308 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script type="text/javascript">$(function () {
+
+    // Allow only numbers and operators in textbox
+    $("#txt").keypress(function (e) {
+        if (String.fromCharCode(e.which).match(/[^0-9+\-*/.]/g)) {
+            return false;
+        }
+    });
+
+    // Display Size
+    $("#txt").height("40px").width("312px");
+
+
+    // Number Buttons
+    $("#b0").click(function () {
+        var x = $("#txt").val();
+
+        if (x == "0") {
+            $("#txt").val("0");
+        }
+        else {
+            $("#txt").val(x + "0");
+        }
+    });
+
+    $("#b1").click(function () {
+        var x = $("#txt").val();
+
+        if (x == "0") {
+            $("#txt").val("1");
+        }
+        else {
+            $("#txt").val(x + "1");
+        }
+    });
+
+    $("#b2").click(function () {
+        var x = $("#txt").val();
+
+        if (x == "0") {
+            $("#txt").val("2");
+        }
+        else {
+            $("#txt").val(x + "2");
+        }
+    });
+
+    $("#b3").click(function () {
+        var x = $("#txt").val();
+
+        if (x == "0") {
+            $("#txt").val("3");
+        }
+        else {
+            $("#txt").val(x + "3");
+        }
+    });
+
+    $("#b4").click(function () {
+        var x = $("#txt").val();
+
+        if (x == "0") {
+            $("#txt").val("4");
+        }
+        else {
+            $("#txt").val(x + "4");
+        }
+    });
+
+    $("#b5").click(function () {
+        var x = $("#txt").val();
+
+        if (x == "0") {
+            $("#txt").val("5");
+        }
+        else {
+            $("#txt").val(x + "5");
+        }
+    });
+
+    $("#b6").click(function () {
+        var x = $("#txt").val();
+
+        if (x == "0") {
+            $("#txt").val("6");
+        }
+        else {
+            $("#txt").val(x + "6");
+        }
+    });
+
+    $("#b7").click(function () {
+        var x = $("#txt").val();
+
+        if (x == "0") {
+            $("#txt").val("7");
+        }
+        else {
+            $("#txt").val(x + "7");
+        }
+    });
+
+    $("#b8").click(function () {
+        var x = $("#txt").val();
+
+        if (x == "0") {
+            $("#txt").val("8");
+        }
+        else {
+            $("#txt").val(x + "8");
+        }
+    });
+
+    $("#b9").click(function () {
+        var x = $("#txt").val();
+
+        if (x == "0") {
+            $("#txt").val("9");
+        }
+        else {
+            $("#txt").val(x + "9");
+        }
+    });
+
+
+    // Division Button
+    $("#div").click(function () {
+        var x = $("#txt").val();
+        var y = x.slice(-1);
+
+        if (x != "" && y != "/" && y != "+" && y != "*" && y != "-") {
+            $("#txt").val(x + "/");
+        }
+    });
+
+
+    // Multiplication Button
+    $("#multy").click(function () {
+        var x = $("#txt").val();
+        var y = x.slice(-1);
+
+        if (x != "" && y != "/" && y != "+" && y != "*" && y != "-") {
+            $("#txt").val(x + "*");
+        }
+    });
+
+
+    // Subtraction Button
+    $("#sub").click(function () {
+        var x = $("#txt").val();
+        var y = x.slice(-1);
+
+        if (x != "" && y != "/" && y != "+" && y != "*" && y != "-") {
+            $("#txt").val(x + "-");
+        }
+    });
+
+
+    // Addition Button
+    $("#add").click(function () {
+        var x = $("#txt").val();
+        var y = x.slice(-1);
+
+        if (x != "" && y != "/" && y != "+" && y != "*" && y != "-") {
+            $("#txt").val(x + "+");
+        }
+    });
+
+
+    // Decimal Button
+    $("#dot").click(function () {
+        var x = $("#txt").val();
+        var y = x.split(/[+\-*/]/).pop();
+
+        if (y.indexOf(".") == -1) {
+            $("#txt").val(x + ".");
+        }
+    });
+
+
+    // AC Button
+    $("#ce").click(function () {
+        $("#txt").val("0");
+    });
+
+
+    // Backspace Button
+    $("#back").click(function () {
+        var x = $("#txt").val();
+
+        $("#txt").val(x.substring(0, x.length - 1));
+    });
+
+
+    // Plus Minus Button
+    $("#sign").click(function () {
+        var x = $("#txt").val();
+
+        if (x != "") {
+            if (x.charAt(0) == "-") {
+                $("#txt").val(x.substring(1));
+            }
+            else {
+                $("#txt").val("-" + x);
+            }
+        }
+    });
+
+
+    // Percentage Button
+    $("#percent").click(function () {
+        var x = $("#txt").val();
+
+        if (x != "" && !isNaN(x.slice(-1))) {
+            $("#txt").val(x + "%");
+        }
+    });
+
+    // Equal Button
+    $("#eq").click(function (e) {
+
+        var x = $("#txt").val();
+
+        if (x == "") {
+            e.preventDefault();
+            return;
+        }
+
+        var y = x.slice(-1);
+
+        if (y == "+" || y == "-" || y == "*" || y == "/") {
+            e.preventDefault();
+        }
+
+    });
+});</script>
+
+    <script src="//code.jquery.com/ui/1.14.2/jquery-ui.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+
+    <meta name="viewport" content="width=device-width" />
+
+    <title>Smart Calculator</title>
+
+    <link href="~/Content/Calculator.css" rel="stylesheet" />
+
+</head>
+<body>
+    <header class="header">
+        <h1>Smart Calculator</h1>
+    </header>
+    <center>
+
+        <div class="calculator">
+            @using (Html.BeginForm("Index", "Home", FormMethod.Post))
+            {
+                @Html.TextBox("txt", (string)ViewBag.result, new { @class = "display", id = "txt" })
+
+                <div class="buttons">
+
+                    <input type="button" id="ce" value="AC" class="btn function" />
+                    <input type="button" id="back" value="⌫" class="btn function" />
+                    <input type="button" id="sign" value="+/-" class="btn function" />
+                    <input type="button" id="div" value="/" class="btn operator" />
+
+                    <input type="button" id="b7" value="7" class="btn number" />
+                    <input type="button" id="b8" value="8" class="btn number" />
+                    <input type="button" id="b9" value="9" class="btn number" />
+                    <input type="button" id="multy" value="*" class="btn operator" />
+
+                    <input type="button" id="b4" value="4" class="btn number" />
+                    <input type="button" id="b5" value="5" class="btn number" />
+                    <input type="button" id="b6" value="6" class="btn number" />
+                    <input type="button" id="sub" value="-" class="btn operator" />
+
+                    <input type="button" id="b1" value="1" class="btn number" />
+                    <input type="button" id="b2" value="2" class="btn number" />
+                    <input type="button" id="b3" value="3" class="btn number" />
+                    <input type="button" id="add" value="+" class="btn operator" />
+
+                    <input type="button" id="percent" value="%" class="btn number" />
+                    <input type="button" id="b0" value="0" class="btn number" />
+                    <input type="button" id="dot" value="." class="btn number" />
+                    <input type="submit" id="eq" value="=" class="btn equal" />
+                </div>
+            }
+
+        </div>
+
+    </center>
+    <footer class="footer">
+        <p>&copy; 2026 Smart Calculator. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
