@@ -1,4 +1,4 @@
-# 🧮 Smart Calculator – ASP.NET MVC
+# 🔢 Smart Calculator – ASP.NET MVC
 
 ![ASP.NET](https://img.shields.io/badge/ASP.NET-MVC-512BD4?logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-.NET%20Framework-239120)
